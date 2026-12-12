@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mothlight Ledger — a roguelike deckbuilder</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="sky" width="1280" height="720"></canvas>
+  <header id="topbar">
+    <div id="brand">✦ MOTHLIGHT LEDGER</div>
+    <div class="stat" id="stat-hp">♥ 62/72</div>
+    <div class="stat" id="stat-gold">◉ 84 ink</div>
+    <div class="stat" id="stat-floor">Floor 4 · Glasshouse</div>
+    <div class="stat" id="stat-deck">Deck 14</div>
+    <div id="relics" title="Relics"></div>
+    <button id="demo-btn" type="button">▶ Watch demo</button>
+    <button id="new-btn" type="button">↻ New run</button>
+  </header>
+
+  <aside id="map-panel">
+    <h2>The Climb</h2>
+    <div id="map-nodes"></div>
+    <p id="map-hint">Every road ends at the<br><b>Moon Moth Matriarch</b> 🌙</p>
+  </aside>
+
+  <main id="arena">
+    <div id="banner"></div>
+    <section id="hero-zone">
+      <div id="hero-art" aria-label="You, the moth archivist">
+        <div class="wing wing-l"></div><div class="wing wing-r"></div>
+        <div class="hero-body">🦋</div>
+        <div class="lantern">🏮</div>
+      </div>
+      <div class="nameplate">You · Moth Archivist</div>
+      <div class="hpbar"><i id="hero-hp-fill"></i><span id="hero-hp-text"></span></div>
+      <div id="hero-status"></div>
+    </section>
+    <section id="enemy-zone"></section>
+    <div id="fx-layer"></div>
+    <div id="log"></div>
+  </main>
+
+  <footer id="hand-zone">
+    <div id="piles">
+      <div class="pile" id="draw-pile">🂠<span>Draw<br><b id="draw-count">0</b></span></div>
+      <div id="energy" title="Energy"></div>
+      <div class="pile" id="discard-pile">🗑<span>Discard<br><b id="discard-count">0</b></span></div>
+    </div>
+    <div id="hand"></div>
+    <div id="turn-box">
+      <div id="chain">Bloom chain ×0</div>
+      <button id="end-turn" type="button">End turn ⏎</button>
+      <div id="keys">Keys 1–5 play · Space ends turn<br>Click a card, then a foe</div>
+    </div>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h1 id="overlay-title"></h1>
+      <p id="overlay-text"></p>
+      <div id="overlay-choices"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
